@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc::6dc7d616adf3dfc90e956172e0ad8a297dc6fdbe",
+      "path": "data/github:240035765/3c70ec8f/app.py",
+      "language": "py",
+      "text": "import os\nimport logging\nfrom flask import Flask, jsonify\nfrom flask_cors import CORS\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    CORS(app)\n\n    logging.basicConfig(\n        level=logging.INFO,\n        format='[%(asctime)s] %(levelname)s in %(module)s: %(message)s'\n    )\n    logger = logging.getLogger(__name__)\n    logger.info(\"Starting Carpool API Flask app in QUICK TEST MODE\")\n\n    @app.route('/', methods=['GET'])\n    def index():\n        return jsonify({\n            \"project\": \"Carpool Mobile Application Backend\",\n            \"description\": (\n                \"This is a minimal Flask API server for quick testing. \"\n                \"It serves as the backend entrypoint for the carpool mobile app, \"\n                \"supporting user registration, ride management, real-time chat, \"\n                \"and other core features.\"\n            ),\n            \"status\": \"quick test mode\"\n        })\n\n    return app\n\nif __name__ == '__main__':\n    host = os.getenv('CARPOOL_APP_HOST', '0.0.0.0')\n    port = int(os.getenv('CARPOOL_APP_PORT', '8000'))\n    app = create_app()\n    app.run(host=host, port=port, debug=True)",
+      "updated_at": "2025-11-02T17:15:08.466559+00:00"
+    },
+    {
+      "doc_id": "doc::e48316eb6637bca1481aa8524354ee76b0fa77fd",
+      "path": "data/github:240035765/3c70ec8f/test_index.html",
+      "language": "html",
+      "text": "<body style=\"font-family:sans-serif;max-width:480px;margin:2rem auto;padding:1rem;color:#222;background:#f9f9f9;\">\n  <h1 style=\"text-align:center;color:#007acc;\">Quick Test</h1>\n  <p style=\"text-align:center;font-size:1rem;color:#555;\">Basic connectivity check for Carpool backend API</p>\n  <button id=\"testBtn\" style=\"display:block;margin:1rem auto;padding:0.5rem 1.5rem;font-size:1rem;background:#007acc;color:#fff;border:none;border-radius:4px;cursor:pointer;\">\n    Test Backend\n  </button>\n  <pre id=\"result\" style=\"white-space:pre-wrap;background:#fff;border:1px solid #ddd;padding:1rem;border-radius:4px;min-height:4rem;max-height:12rem;overflow:auto;font-size:0.9rem;\"></pre>\n  <script>\n    const btn = document.getElementById('testBtn');\n    const result = document.getElementById('result');\n    btn.onclick = () => {\n      result.textContent = 'Loading...';\n      fetch('/')\n        .then(r => r.json())\n        .then(data => {\n          result.textContent = JSON.stringify(data, null, 2);\n        })\n        .catch(e => {\n          result.textContent = 'Error: ' + e.message;\n        });\n    };\n  </script>\n</body>",
+      "updated_at": "2025-11-02T17:15:19.096503+00:00"
+    }
+  ]
+}

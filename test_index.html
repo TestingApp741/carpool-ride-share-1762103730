@@ -1,0 +1,23 @@
+<body style="font-family:sans-serif;max-width:480px;margin:2rem auto;padding:1rem;color:#222;background:#f9f9f9;">
+  <h1 style="text-align:center;color:#007acc;">Quick Test</h1>
+  <p style="text-align:center;font-size:1rem;color:#555;">Basic connectivity check for Carpool backend API</p>
+  <button id="testBtn" style="display:block;margin:1rem auto;padding:0.5rem 1.5rem;font-size:1rem;background:#007acc;color:#fff;border:none;border-radius:4px;cursor:pointer;">
+    Test Backend
+  </button>
+  <pre id="result" style="white-space:pre-wrap;background:#fff;border:1px solid #ddd;padding:1rem;border-radius:4px;min-height:4rem;max-height:12rem;overflow:auto;font-size:0.9rem;"></pre>
+  <script>
+    const btn = document.getElementById('testBtn');
+    const result = document.getElementById('result');
+    btn.onclick = () => {
+      result.textContent = 'Loading...';
+      fetch('/')
+        .then(r => r.json())
+        .then(data => {
+          result.textContent = JSON.stringify(data, null, 2);
+        })
+        .catch(e => {
+          result.textContent = 'Error: ' + e.message;
+        });
+    };
+  </script>
+</body>
